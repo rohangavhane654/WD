@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 50%;
+        }
+        table, th, td {
+            border: 2px solid black;
+        }
+        th, td {
+            padding: 4px;
+            text-align: center;
+        }
+        .inner-table {
+            border: none;
+            width: 100%;
+        }
+        .inner-table th,
+        .inner-table td {
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+<body align="center">
+    <img src="sppu.jpg" alt="SPPU Image" width="300">
+    <hr width="70%">
+    <a href="https://beta.unipune.ac.in/" target="_blank">
+        Savitribai Phule Pune University (SPPU)
+    </a>
+    <br><br>
+    
+    <table width="70%" align="center">
+        <caption><strong>Student Information</strong></caption>
+        <tr>
+            <th>Name</th>
+            <th>College Information</th>
+            <th>Hobbies</th>
+        </tr>
+        
+        <tr>
+            <td>Om Jadhav</td>
+            <td>
+                <table class="inner-table" width="100%">
+                    <tr>
+                        <th>Department</th>
+                        <th>Roll No</th>
+                    </tr>
+                    <tr>
+                        <td>Computer Engineering</td>
+                        <td>COSB06</td>
+                    </tr>
+                </table>
+            </td>
+            <td>Playing Cricket</td>
+        </tr>
+        
+        <tr>
+            <td>Rohan Gavhane</td>
+            <td>
+                <table class="inner-table" width="100%">
+                    <tr>
+                        <th>Department</th>
+                        <th>Roll No</th>
+                    </tr>
+                    <tr>
+                        <td>Computer Engineering</td>
+                        <td>COSB05</td>
+                    </tr>
+                </table>
+            </td>
+            <td>Playing Games</td>
+        </tr>
+        
+        <tr>
+            <td>Ganesh Thorve</td>
+            <td>
+                <table class="inner-table" width="100%">
+                    <tr>
+                        <th>Department</th>
+                        <th>Roll No</th>
+                    </tr>
+                    <tr>
+                        <td>Computer Engineering</td>
+                        <td>COSC48</td>
+                    </tr>
+                </table>
+            </td>
+            <td>Watching Movies</td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+body {
+background-color: aqua;
+text-align: center;
+}
+button {
+margin: 10px;
+font-size: 16px;
+}
+#box {
+line-height: 85px;
+margin: 20px auto;
+width: 150px;
+height: 100px;
+background-color: orangered;
+}
+</style>
+</head>
+<body>
+<p>hello students</p>
+<p id="text1">This text will change</p>
+<div id="box">DOM</div>
+<button onclick="changetext()">change text</button>
+<button onclick="changecolor()">change color</button>
+<button onclick="addtext()">add new text</button>
+<button onclick="togglebox()">togglebox</button>
+<ul id="list"></ul>
+<script>
+function changetext() {
+document.getElementById("text1").innerHTML = "Text changed!";
+}
+function changecolor() {
+document.getElementById("box").style.backgroundColor = "yellow";
+}
+function addtext() {
+var newItem = document.createElement("li");
+newItem.innerHTML = "new message added successfully";
+document.getElementById("list").appendChild(newItem);
+}
+function togglebox() {
+var box = document.getElementById("box");
+if (box.style.display === "none") {
+box.style.display = "block";
+} else {
+box.style.display = "none";
+}
+}
+</script>
+</body>
+</html>

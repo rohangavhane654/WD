@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+	<title>StudentDetails</title>
+    </head>
+    
+    <body>
+	<center>
+		<h1>Student Details</h1>
+	</center>
+	
+	<hr>
+	
+	<h2>Student Personal Details</h2>
+	<p><b>Name:</b> Om Jadhav</p>
+	<p><b>Date of Birth:</b> 17/06/2006</p>
+	<p><b>Email:</b> omjadhav76@gmail.com</p>
+	
+	<hr>
+	
+	<h3>Educational Details</h3>
+	<p><b>Course:</b> Computer Science</p>
+	<p><b>College:</b> Sinhgad Academy of Engineering</p>
+	<p><b>Year:</b> SE</p>
+	<p><b>Percentage:</b> 92.3%</p>
+	<hr>
+    </body>
+</html>

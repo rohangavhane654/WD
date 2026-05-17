@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Calculator</title>
+<style>
+body {
+text-align: center;
+background-color: aqua;
+}
+</style>
+</head>
+<body>
+Enter first number:
+<input type="number" id="num1"><br><br>
+Enter second number:
+<input type="number" id="num2"><br><br>
+select operation:
+<select id="operation">
+<option value="">select operations</option>
+<option value="+">addition</option>
+<option value="-">subtraction</option>
+<option value="*">multiplication</option>
+<option value="/">division</option>
+</select><br><br>
+<button onclick="calculate()">calculate</button><br><br>
+<h3 id="result"></h3>
+<script>
+function calculate() {
+var num1 = parseFloat(document.getElementById("num1").value);
+var num2 = parseFloat(document.getElementById("num2").value);
+var op = document.getElementById("operation").value;
+var result;
+switch (op) {
+case "+":
+result = num1 + num2;
+break;
+case "-":
+result = num1 - num2;
+break;
+case "*":
+result = num1 * num2;
+break;
+case "/":
+result = num1 / num2;
+break;
+default:
+result = "invalid operation";
+}
+document.getElementById("result").innerHTML = "result: " + result;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+	<title>CSS Types</title>
+	<style>
+	    body {
+	    background-color: AliceBlue;
+	    font-family: Verdana, sans-serif;
+	    }
+	    
+	    .myTable {
+	    border-collapse: collapse;
+	    width: 80%;
+	    margin: auto;
+	    background-color: whitesmoke;
+	    }
+	    
+	    .myTable th {
+	    background-color: lightseagreen;
+	    color: white;
+	    padding: 12px;
+	    text-align: left;
+	    }
+	    
+	    .myTable td {
+	    border: 1px solid pink;
+	    padding: 8px;
+	    }
+	    
+	    .myTable tr:hover {
+	    background-color: skyblue;
+	    }
+	</style>
+    </head>
+    
+    <body>
+	<h1 style="color: navy; text-align: center; border-bottom: 2px solid navy;">CSS Implementation Demo</h1>
+	<p style="text-align: center; color: gray; font-style: italic;">This text is styled using Inline CSS.</p>
+	<br>
+	<div align="center">
+	<h3>Employee Data Table (Styled via Internal CSS)</h3>
+	<table class="myTable">
+	<tr>
+	<th>ID</th>
+	<th>Name</th>
+	<th>Department</th>
+	<th>Status</th>
+	</tr>
+	<tr>
+	<td>101</td>
+	<td>Rohan</td>
+	<td>Computer</td>
+	<td style="color: green;"><b>Active</b></td>
+	</tr>
+	<tr>
+	<td>102</td>
+	<td>Rutuja</td>
+	<td>IT</td>
+	<td style="color: green;"><b>Active</b></td>
+	</tr>
+	<tr>
+	<td>103</td>
+	<td>Omkar</td>
+	<td>Mechanical</td>
+	<td style="color: red;"><b>Inactive</b></td>
+	</tr>
+	</table>
+	</div>
+    </body>
+</html>
