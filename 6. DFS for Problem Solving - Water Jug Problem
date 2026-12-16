@@ -1,0 +1,42 @@
+CAP_X, CAP_Y = 4, 3
+start = (0, 0)
+def successors(state):
+    x, y = state
+    pour_xy = min(x, CAP_Y - y)
+    pour_yx = min(y, CAP_X - x)
+    return [
+        ((CAP_X, y), "Fill the 4-litre jug"),
+        ((x, CAP_Y), "Fill the 3-litre jug"),
+        ((0, y), "Empty the 4-litre jug"),
+        ((x, 0), "Empty the 3-litre jug"),
+        ((x - pour_xy, y + pour_xy), "Pour 4-litre jug into 3-litre jug"),
+        ((x + pour_yx, y - pour_yx), "Pour 3-litre jug into 4-litre jug"),
+    ]
+def dfs():
+    stack = [start]
+    visited = {start}
+    parent = {start: (None, None)}
+    while stack:
+        current = stack.pop()
+        if current[0] == 2:
+            path = []
+            while current is not None:
+                prev, action = parent[current]
+                path.append((current, action))
+                current = prev
+            return path[::-1]
+        for nxt, action in successors(current):
+            if nxt not in visited:
+                visited.add(nxt)
+                parent[nxt] = (current, action)
+                stack.append(nxt)
+    return None
+path = dfs()
+if path is None:
+    print("No solution")
+else:
+    print("Start state:", path[0][0])
+    for i in range(1, len(path)):
+        state, action = path[i]
+        print("Step %d: %-34s -> %s" % (i, action, state))
+    print("Goal reached:", path[-1][0], "(4-litre jug has 2 litres)")
