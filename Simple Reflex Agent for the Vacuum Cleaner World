@@ -1,0 +1,35 @@
+def reflex_vacuum_agent(location, status):
+    if status == "Dirty":
+        return "Suck"
+    elif location == "A":
+        return "Move Right"
+    else:
+        return "Move Left"
+environment = {"A": "Dirty", "B": "Clean"}
+location = "A"
+steps = 6
+cleaned = 0
+moves = 0
+print("Step  Location  Status  Action       Room A  Room B")
+print("-" * 52)
+for step in range(1, steps + 1):
+    status = environment[location]
+    action = reflex_vacuum_agent(location, status)
+    if action == "Suck":
+        environment[location] = "Clean"
+        cleaned += 1
+    elif action == "Move Right":
+        new_location = "B"
+        moves += 1
+    else:
+        new_location = "A"
+        moves += 1
+    print(f"{step:<6}{location:<10}{status:<8}{action:<13}"
+          f"{environment['A']:<8}{environment['B']}")
+    if action != "Suck":
+        location = new_location
+performance = cleaned * 10 - moves
+print("\nFinal Environment:", environment)
+print("Rooms cleaned    :", cleaned)
+print("Total movements  :", moves)
+print("Performance      :", performance)
