@@ -1,0 +1,40 @@
+tree = [[3, 5], [2, 9]]
+nodes_evaluated = 0
+def alpha_beta(node, depth, alpha, beta, maximizing):
+    global nodes_evaluated
+    if not isinstance(node, list) or depth == 0:
+        nodes_evaluated += 1
+        return node
+    if maximizing:
+        value = float("-inf")
+        for child in node:
+            value = max(value, alpha_beta(child, depth - 1, alpha, beta, False))
+            alpha = max(alpha, value)
+            if alpha >= beta:
+                print("  Pruned remaining branches (alpha >= beta)")
+                break
+        return value
+    else:
+        value = float("inf")
+        for child in node:
+            value = min(value, alpha_beta(child, depth - 1, alpha, beta, True))
+            beta = min(beta, value)
+            if alpha >= beta:
+                print("  Pruned remaining branches (alpha >= beta)")
+                break
+        return value
+alpha = float("-inf")
+best_value = float("-inf")
+best_move = None
+names = ["A", "B"]
+for i in range(len(tree)):
+    print("Evaluating move", names[i])
+    value = alpha_beta(tree[i], 1, alpha, float("inf"), False)
+    print("  Value of", names[i], "=", value)
+    if value > best_value:
+        best_value = value
+        best_move = names[i]
+    alpha = max(alpha, best_value)
+print("\nOptimal move for MAX :", best_move)
+print("Minimax value        :", best_value)
+print("Leaf nodes evaluated :", nodes_evaluated, "(out of 4)")
